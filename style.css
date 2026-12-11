@@ -89,3 +89,144 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 .hs.prev{left:30.6%}.hs.next{left:58%}
 .lyric{font-size:clamp(1.2rem,4.5vw,1.7rem);color:var(--gold);font-style:italic;min-height:1.6em;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+
+/* ===== REALISTIC HANDWRITTEN DIARY LETTER ===== */
+
+#s4 {
+  padding: 22px 14px;
+  gap: 15px;
+  background:
+    radial-gradient(ellipse at center, rgba(217,183,126,.10), transparent 75%);
+}
+
+.paper {
+  position: relative;
+  width: min(650px, 94vw);
+  max-height: 78vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: 30px 24px 35px 48px;
+
+  background-color: #f7edda;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 33px,
+      rgba(117, 104, 139, .17) 34px,
+      transparent 35px
+    );
+
+  color: #49332b;
+  border-radius: 4px 9px 5px 7px;
+
+  box-shadow:
+    0 12px 35px rgba(0,0,0,.38),
+    inset 0 0 35px rgba(145,103,58,.12);
+
+  clip-path: none;
+
+  font-family: 'Atma', cursive;
+  font-size: clamp(1.05rem, 3.5vw, 1.25rem);
+  line-height: 2.05;
+}
+
+/* Diary binding holes */
+.paper::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 22px;
+  bottom: 22px;
+  width: 15px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(100,70,50,.48) 0 4px,
+      rgba(255,255,255,.3) 4.5px,
+      transparent 6px
+    ) center top / 15px 35px repeat-y;
+
+  pointer-events: none;
+}
+
+/* Handwritten Bengali heading */
+.paper h2 {
+  font-family: 'Atma', cursive;
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  font-weight: 600;
+  color: #713044;
+  margin-bottom: 17px;
+  line-height: 1.7;
+  transform: rotate(-.4deg);
+}
+
+/* Natural handwritten paragraphs */
+.paper p {
+  font-family: 'Atma', cursive;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 2.05;
+  margin-bottom: 18px;
+  color: #49332b;
+  letter-spacing: .1px;
+}
+
+/* Signature */
+.paper .sign {
+  text-align: right;
+  color: #713044;
+  font-weight: 500;
+  margin-top: 24px;
+  padding-bottom: 12px;
+}
+
+/* Small hand-drawn doodles */
+.doodle {
+  display: inline-block;
+  font-family: 'Comic Sans MS', cursive;
+  font-weight: normal;
+  color: #a04455;
+  line-height: 1;
+}
+
+.doodle-heart {
+  font-size: 1.25em;
+  transform: rotate(-13deg);
+}
+
+.doodle-laugh {
+  font-size: 1.15em;
+  transform: rotate(9deg);
+  color: #a36a32;
+}
+
+/* Diary scroll bar */
+.paper::-webkit-scrollbar {
+  width: 4px;
+}
+
+.paper::-webkit-scrollbar-thumb {
+  background: rgba(92,10,27,.3);
+  border-radius: 10px;
+}
+
+/* Small-screen adjustments */
+@media (max-width: 480px) {
+  .paper {
+    padding: 24px 16px 28px 39px;
+    max-height: 76vh;
+    font-size: 1.05rem;
+    line-height: 1.95;
+  }
+
+  .paper p {
+    line-height: 1.95;
+  }
+
+  .paper::before {
+    left: 12px;
+  }
+}
