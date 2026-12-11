@@ -1031,3 +1031,218 @@ canvas#confetti {
     animation-delay: 0s !important;
   }
 }
+
+/* ==========================================
+   DISHA LETTER — MOBILE-SAFE HANDWRITING
+   Only affects screen 4
+========================================== */
+
+/* Letter screen layout */
+#s4 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 12px;
+  min-height: 0;
+}
+
+/* Diary paper */
+#s4 .paper {
+  position: relative;
+
+  width: min(650px, 94vw);
+  max-height: calc(100vh - 105px);
+  max-height: calc(100dvh - 105px);
+
+  min-height: 0;
+  flex-shrink: 1;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+
+  padding: 30px 24px 35px 48px;
+
+  background-color: #f7edda;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 33px,
+      rgba(117, 104, 139, 0.17) 34px,
+      transparent 35px
+    );
+
+  color: #49332b;
+  border-radius: 4px 9px 5px 7px;
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.28),
+    inset 0 0 25px rgba(130, 90, 50, 0.08);
+
+  clip-path: none !important;
+
+  font-family: 'Atma', 'Hind Siliguri', sans-serif;
+  font-size: clamp(17px, 3.5vw, 21px);
+  line-height: 2.05;
+}
+
+/* Heading */
+#s4 #dear {
+  display: block;
+  margin-bottom: 18px;
+
+  color: #713044;
+  font-family: 'Atma', 'Hind Siliguri', sans-serif;
+  font-size: clamp(25px, 5vw, 34px);
+  font-weight: 600;
+  line-height: 1.6;
+
+  opacity: 1;
+  transform: none;
+}
+
+/* Paragraphs must remain visible */
+#s4 #letterBody p {
+  display: block;
+  margin: 0 0 18px;
+
+  color: #49332b;
+  font-family: 'Atma', 'Hind Siliguri', sans-serif;
+  font-size: inherit;
+  line-height: 2.05;
+  letter-spacing: 0.1px;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Handwriting words are visible by default */
+#s4 .handwriting-word {
+  display: inline;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Animate only when the letter starts */
+#s4 .paper.letter-writing .handwriting-word {
+  animation: handwritingReveal 0.28s ease both;
+  animation-delay: var(--write-delay, 0s);
+}
+
+/* Handwriting reveal */
+@keyframes handwritingReveal {
+  0% {
+    opacity: 0;
+    filter: blur(2px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Signature */
+#s4 #letterBody p.sign {
+  margin-top: 25px;
+  margin-bottom: 12px;
+
+  color: #713044;
+  text-align: right;
+  font-weight: 600;
+  line-height: 2;
+}
+
+/* Romantic doodles */
+#s4 .doodle {
+  display: inline-block;
+  color: #a52b50;
+  font-size: 1.15em;
+  vertical-align: middle;
+}
+
+#s4 .doodle-heart {
+  color: #c02d51;
+  animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+#s4 .doodle-laugh {
+  color: #b77b35;
+}
+
+/* Heart animation */
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+/* Keep Next button separate from paper scrolling */
+#s4 > .tri {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  #s4 {
+    padding: 10px 9px;
+    gap: 10px;
+  }
+
+  #s4 .paper {
+    width: 96vw;
+    max-height: calc(100vh - 95px);
+    max-height: calc(100dvh - 95px);
+
+    padding: 23px 15px 28px 38px;
+
+    font-size: 17px;
+    line-height: 1.95;
+  }
+
+  #s4 #dear {
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+
+  #s4 #letterBody p {
+    line-height: 1.95;
+    margin-bottom: 15px;
+  }
+}
+
+/* Short mobile screens */
+@media (max-height: 600px) {
+  #s4 .paper {
+    max-height: calc(100vh - 85px);
+    max-height: calc(100dvh - 85px);
+    padding-top: 16px;
+    padding-bottom: 18px;
+  }
+}
+
+/* Accessibility: never leave text invisible */
+@media (prefers-reduced-motion: reduce) {
+  #s4 .handwriting-word {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  #s4 .doodle-heart {
+    animation: none !important;
+  }
+}
