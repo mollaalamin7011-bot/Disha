@@ -230,3 +230,77 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
     left: 12px;
   }
 }
+
+/* =========================================
+   MAGICAL HANDWRITTEN LETTER ANIMATION
+   ========================================= */
+
+/* Heading appears first */
+#dear {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.paper.letter-writing #dear {
+  animation: headingInk 1.5s ease forwards;
+}
+
+/* Each word waits for its own writing time */
+.handwriting-word {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translateY(2px) skewX(-2deg);
+}
+
+/* Simulated ink being written */
+.paper.letter-writing .handwriting-word {
+  animation: handwritingInk .55s
+    cubic-bezier(.25,.7,.35,1)
+    var(--write-delay) forwards;
+}
+
+/* Heading reveal */
+@keyframes headingInk {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Word-by-word handwriting reveal */
+@keyframes handwritingInk {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(2px) skewX(-2deg);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0) skewX(0);
+  }
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .paper.letter-writing #dear,
+  .paper.letter-writing .handwriting-word {
+    animation-duration: .01ms;
+    animation-delay: 0s;
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+  }
+}

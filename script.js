@@ -26,7 +26,10 @@ function go(n) {
   }
 
   if (n === 3) startBday();
-  if (n === 4) stopBday();
+  if (n === 4) {
+  stopBday();
+  startLetterWriting();
+}
 
   if (n === 5) {
     special.play().catch(() => {});
@@ -58,7 +61,10 @@ $('#sNames').innerHTML =
   C.yourName + '<br>&amp;<br>' + C.herName;
 
 // =====================================
-// 3. BENGALI LETTER AND DOODLES
+
+
+// =====================================
+// 3. BENGALI LETTER — HANDWRITTEN REVEAL
 // =====================================
 
 function decorateDoodles(text) {
@@ -70,10 +76,79 @@ function decorateDoodles(text) {
 $('#dear').innerHTML = decorateDoodles(C.dear);
 
 $('#letterBody').innerHTML =
-  C.letter.map((p, i) =>
-    `<p style="animation-delay:${i * 0.9 + 0.5}s">${decorateDoodles(p)}</p>`
+  C.letter.map(p =>
+    `<p>${decorateDoodles(p)}</p>`
   ).join('') +
-  `<p class="sign" style="animation-delay:${C.letter.length * 0.9 + 0.5}s">${decorateDoodles(C.signoff)}</p>`;
+  `<p class="sign">${decorateDoodles(C.signoff)}</p>`;
+
+// Wrap complete words without splitting Bengali characters
+function prepareHandwriting() {
+  let delay = 0.8;
+
+  const paragraphs = $('#letterBody').querySelectorAll('p');
+
+  paragraphs.forEach(paragraph => {
+    const walker = document.createTreeWalker(
+      paragraph,
+      NodeFilter.SHOW_TEXT
+    );
+
+    const nodes = [];
+    let node;
+
+    while ((node = walker.nextNode())) {
+      nodes.push(node);
+    }
+
+    nodes.forEach(textNode => {
+      const parts = textNode.nodeValue.split(/(\s+)/u);
+      const fragment = document.createDocumentFragment();
+
+      parts.forEach(part => {
+        if (!part) return;
+
+        if (/^\s+$/u.test(part)) {
+          fragment.appendChild(document.createTextNode(part));
+          return;
+        }
+
+        const word = document.createElement('span');
+
+        word.className = 'handwriting-word';
+        word.textContent = part;
+        word.style.setProperty(
+          '--write-delay',
+          `${delay.toFixed(3)}s`
+        );
+
+        fragment.appendChild(word);
+
+        delay += 0.075;
+      });
+
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+
+    // Natural pause before the next paragraph
+    delay += 0.65;
+  });
+}
+
+prepareHandwriting();
+
+// Start or replay the handwriting animation
+function startLetterWriting() {
+  const paper = $('.paper');
+
+  paper.classList.remove('letter-writing');
+
+  paper.scrollTop = 0;
+
+  // Reset the animation before replaying
+  void paper.offsetWidth;
+
+  paper.classList.add('letter-writing');
+}
 
 // =====================================
 // 4. ENVELOPE
