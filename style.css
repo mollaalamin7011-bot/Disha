@@ -1246,3 +1246,27 @@ canvas#confetti {
     animation: none !important;
   }
 }
+
+/* ==========================================
+   FIX: hidden screens must never catch taps
+   (letter text was forced visible and sat on top of the envelope)
+========================================== */
+.screen {
+  pointer-events: none;
+}
+.screen.active {
+  pointer-events: auto;
+}
+.screen:not(.active),
+.screen:not(.active) * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.env, .env *, .seal, .env-card, .kicker, .pill, .tri {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
