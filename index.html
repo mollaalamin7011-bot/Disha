@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Birthday Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<audio id="bdaySong" src="assets/birthday-song.mp3" preload="auto"></audio>
+<audio id="specialSong" src="assets/special-song.mp3" preload="auto"></audio>
+<canvas id="confetti"></canvas>
+
+<!-- 1 ENVELOPE -->
+<section class="screen active" id="s1">
+  <p class="kicker">A Special Letter Just for You</p>
+  <div class="env" id="env">
+    <div class="env-card"><span class="script">Happy<br>Birthday</span></div>
+    <div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div>
+    <div class="seal">♥</div>
+  </div>
+  <button class="pill" id="openBtn">Tap to open</button>
+</section>
+
+<!-- 2 TICKET CARD -->
+<section class="screen" id="s2">
+  <div class="stage">
+    <div class="ticket" id="ticket">
+      <div class="t-main">
+        <p class="t-small curve" id="tInvite"></p>
+        <h2 class="script t-name" id="tName"></h2>
+        <p class="t-small" id="tRole"></p>
+        <p class="t-row"><b>♥ Date:</b> <span class="t-date" id="tDate"></span></p>
+        <p class="t-row"><b>♥ Venue:</b> <span id="tPlace"></span></p>
+        <p class="t-row"><b>Dress code:</b> <i id="tDress"></i></p>
+      </div>
+      <div class="t-stub">
+        <p class="t-time" id="tTime1"></p><p class="t-time" id="tTime2"></p>
+        <div class="t-heart">♥</div>
+        <p class="script t-foot" id="tFoot"></p>
+      </div>
+    </div>
+    <div class="sleeve" id="sleeve"><span class="script" id="sNames"></span></div>
+  </div>
+  <button class="tri" data-next aria-label="Next"></button>
+</section>
+
+<!-- 3 CAKE -->
+<section class="screen" id="s3">
+  <h2 class="script big" id="cakeTitle">Light the candles</h2>
+  <p class="hint" id="cakeHint">Tap each candle to light it</p>
+  <p class="lyric" id="lyric"></p>
+  <div class="cake">
+    <div class="candles" id="candles"></div>
+    <div class="tier t3"></div><div class="tier t2"></div><div class="tier t1"></div>
+    <div class="plate"></div>
+  </div>
+  <button class="pill hide" id="blowBtn">Make a wish &amp; blow</button>
+  <button class="tri hide" data-next aria-label="Next"></button>
+</section>
+
+<!-- 4 LETTER -->
+<section class="screen" id="s4">
+  <div class="paper"><h2 class="script" id="dear"></h2><div id="letterBody"></div></div>
+  <button class="tri" data-next aria-label="Next"></button>
+</section>
+
+<!-- 5 PLAYER -->
+<section class="screen" id="s5">
+  <div class="pframe">
+    <img src="assets/player.png" alt="Now playing">
+    <div class="bar" id="bar"><i id="fill"></i></div>
+    <span class="tm l" id="tc">0:00</span><span class="tm r" id="tr">-0:00</span>
+    <button class="hs prev" id="prev" aria-label="Restart"></button>
+    <button class="pp" id="pp" aria-label="Play or pause"></button>
+    <button class="hs next" id="next" aria-label="Skip 15 seconds"></button>
+  </div>
+</section>
+<script src="config.js"></script><script src="script.js"></script>
+</body></html>
